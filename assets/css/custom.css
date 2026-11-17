@@ -55,15 +55,6 @@ html {
 .bsh-header.bsh-has-bg {
   background: var(--bsh-bg);
 }
-/* Hover cards (Find a Local Store / Become a Retailer): the global styles
-   reset .wp-block-cover padding to 0 !important below 767px, which leaves
-   the card content flush against the edges on mobile. */
-@media (max-width: 767px) {
-  .wp-block-cover.gg-hover-card {
-    padding: 1.5rem !important;
-  }
-}
-
 /* ==========================================================
    Product cards (.gg-product-cards)
    Moved from Simple Custom CSS & JS snippet #268847
