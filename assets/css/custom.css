@@ -1,0 +1,57 @@
+/**
+ * Custom Styles
+ *
+ * Add your custom CSS here
+ */
+
+/* Example: Smooth scroll */
+html {
+	scroll-behavior: smooth;
+}
+
+/* Example: Focus visible for accessibility */
+:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
+
+/* Theme switcher */
+.theme-switcher {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.theme-switcher button {
+	all: unset;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	border-radius: 6px;
+	color: var(--wp--preset--color--foreground);
+	opacity: 0.4;
+	transition: opacity 0.2s;
+}
+
+.theme-switcher button:hover {
+	opacity: 0.7;
+}
+
+.theme-switcher button.is-active {
+	opacity: 1;
+}
+
+[data-theme="dark"] .theme-switcher button {
+	stroke: var(--wp--preset--color--foreground);
+}
+
+.bsh-header {
+  background: transparent;
+  transition: background-color var(--bsh-transition-duration, 300ms) ease;
+}
+
+.bsh-header.bsh-has-bg {
+  background: var(--bsh-bg);
+}
