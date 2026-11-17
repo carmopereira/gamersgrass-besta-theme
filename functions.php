@@ -46,7 +46,7 @@ function besta_enqueue_assets() {
 		'besta-style',
 		get_stylesheet_uri(),
 		array(),
-		wp_get_theme()->get( 'Version' )
+		filemtime( get_stylesheet_directory() . '/style.css' )
 	);
 
 	// Custom styles
@@ -55,7 +55,7 @@ function besta_enqueue_assets() {
 			'besta-custom',
 			get_template_directory_uri() . '/assets/css/custom.css',
 			array( 'besta-style' ),
-			wp_get_theme()->get( 'Version' )
+			filemtime( get_template_directory() . '/assets/css/custom.css' )
 		);
 	}
 
@@ -65,7 +65,7 @@ function besta_enqueue_assets() {
 			'besta-custom',
 			get_template_directory_uri() . '/assets/js/custom.js',
 			array(),
-			wp_get_theme()->get( 'Version' ),
+			filemtime( get_template_directory() . '/assets/js/custom.js' ),
 			true
 		);
 	}
@@ -88,7 +88,7 @@ add_action( 'wp_enqueue_scripts', function () {
     'gg-dark-mode',
     get_template_directory_uri() . '/assets/js/dark-mode.js',
     array( '@wordpress/interactivity' ),
-    '1.0.0'
+    filemtime( get_template_directory() . '/assets/js/dark-mode.js' )
   );
 } );
 
