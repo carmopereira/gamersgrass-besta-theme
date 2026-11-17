@@ -364,3 +364,25 @@ html {
   background: var(--wp--preset--color--tertiary);
 }
 .wpcf7 .wpcf7-spinner { margin: 0 0 0 0.75rem; }
+
+/* ==========================================================
+   Product cover reveal (.gg-product-cover)
+   The overlay starts as the page background and fades out,
+   revealing the cover image. Moved from snippet #268762.
+   ========================================================== */
+.gg-product-cover > .wp-block-cover__background.has-background-dim {
+  background-color: var(--wp--preset--color--background, #f9fcfa);
+  animation: gg-cover-reveal .6s ease-out .1s both;
+}
+
+@keyframes gg-cover-reveal {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-product-cover > .wp-block-cover__background.has-background-dim {
+    animation: none;
+    opacity: 0;
+  }
+}
