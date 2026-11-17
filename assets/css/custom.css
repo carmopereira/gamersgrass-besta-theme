@@ -399,3 +399,18 @@ html {
   --wp--preset--color--tertiary:   #1A3B2E;
   --wp--preset--color--primary:    #68C487;
 }
+
+/* Dark mode: forms. The "white" preset is not remapped in dark mode,
+   so surfaces that use it would show white text on a white field. */
+:root[data-theme="dark"] .gg-form-card .wpcf7,
+:root[data-theme="dark"] .wpcf7 input:not([type=submit]):not([type=checkbox]):not([type=radio]),
+:root[data-theme="dark"] .wpcf7 textarea,
+:root[data-theme="dark"] .wpcf7 select {
+  background-color: #1a1a1a;
+}
+:root[data-theme="dark"] .wpcf7 select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .wpcf7 input[type=submit]:hover {
+  color: #fff;
+}
