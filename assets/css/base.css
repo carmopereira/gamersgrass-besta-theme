@@ -29,7 +29,7 @@ html {
 	justify-content: center;
 	padding: 6px;
 	border-radius: 6px;
-	color: var(--wp--preset--color--foreground);
+	color: inherit; /* follows the footer text colour */
 	opacity: 0.4;
 	transition: opacity 0.2s;
 }
@@ -42,9 +42,6 @@ html {
 	opacity: 1;
 }
 
-[data-theme="dark"] .theme-switcher button {
-	stroke: var(--wp--preset--color--foreground);
-}
 
 .bsh-header {
   background: transparent;
@@ -68,12 +65,13 @@ html {
   --wp--preset--color--primary:    #68C487;
 }
 
-/* Dark mode: the header is built with the foreground (bar) and background
+/* Dark mode: the header and footer are built with the foreground (bar) and background
    (icons, text) presets, which flip in dark mode and turned it white.
-   Restore the light palette inside the header so it looks the same in both
+   Restore the light palette inside them so they look the same in both
    modes. The mini-cart drawer renders outside the header, so it keeps the
    dark palette. */
-:root[data-theme="dark"] .bsh-header {
+:root[data-theme="dark"] .bsh-header,
+:root[data-theme="dark"] footer.wp-block-template-part {
   --wp--preset--color--background: #F9FCFA;
   --wp--preset--color--foreground: #071E22;
   --wp--preset--color--secondary:  #153131;
