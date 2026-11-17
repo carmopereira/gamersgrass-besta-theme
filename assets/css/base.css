@@ -80,3 +80,10 @@ html {
   --wp--preset--color--tertiary:   #D9F0E0;
   --wp--preset--color--primary:    #57A773;
 }
+
+/* Mini-cart drawer: WooCommerce writes the drawer background as an inline
+   rgb() value resolved when the drawer is first built, so it would not
+   follow a later light/dark switch. Point it back at the preset. */
+.wp-block-woocommerce-mini-cart-contents {
+  background-color: var(--wp--preset--color--background) !important;
+}
