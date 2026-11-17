@@ -414,3 +414,9 @@ html {
 :root[data-theme="dark"] .wpcf7 input[type=submit]:hover {
   color: #fff;
 }
+
+/* Dark mode: sections whose block background is set to "White"
+   (core's .has-white-background-color uses !important). */
+:root[data-theme="dark"] .gg-section.has-white-background-color {
+  background-color: var(--wp--preset--color--background) !important;
+}
