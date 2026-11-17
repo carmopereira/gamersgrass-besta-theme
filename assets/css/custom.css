@@ -386,3 +386,16 @@ html {
     opacity: 0 !important; /* core .has-background-dim-N is more specific */
   }
 }
+
+/* ==========================================================
+   Dark mode palette (toggled by dark-mode.js via <html data-theme="dark">)
+   :root[...] beats global-styles' :root regardless of load order.
+   Moved from snippet #268486.
+   ========================================================== */
+:root[data-theme="dark"] {
+  --wp--preset--color--background: #0f0f0f;
+  --wp--preset--color--foreground: white;
+  --wp--preset--color--secondary:  #1E4040;
+  --wp--preset--color--tertiary:   #1A3B2E;
+  --wp--preset--color--primary:    #68C487;
+}
