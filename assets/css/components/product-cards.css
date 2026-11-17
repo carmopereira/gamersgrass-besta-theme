@@ -1,0 +1,112 @@
+/* ==========================================================
+   Product cards (.gg-product-cards)
+   Loaded only when a woocommerce/product-collection block renders.
+   ========================================================== */
+
+.gg-product-cards .wc-block-product {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1 / 1;
+  min-height: 300px;
+  padding: var(--wp--preset--spacing--50);
+  border-radius: 12px;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+}
+.gg-product-cards .wc-block-product > * { margin-block: 0; }
+
+/* Esconde o link "View cart" */
+.gg-product-cards .added_to_cart {
+  display: none !important;
+}
+
+/* Tira o espaço que o WooCommerce reserva para esse link */
+.gg-product-cards .wc-block-components-product-button { gap: 0; }
+
+/* Proporção do cartão consoante o número de colunas */
+.gg-product-cards .columns-2 .wc-block-product { aspect-ratio: 4 / 3; }
+.gg-product-cards .columns-3 .wc-block-product { aspect-ratio: 1 / 1; }
+.gg-product-cards .columns-4 .wc-block-product,
+.gg-product-cards .columns-5 .wc-block-product { aspect-ratio: 3 / 4; }
+
+/* Imagem do produto como fundo */
+.gg-product-cards .wc-block-components-product-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+  aspect-ratio: auto;
+}
+.gg-product-cards .wc-block-components-product-image a,
+.gg-product-cards .wc-block-components-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+/* Gradiente fixo (::before) e overlay do hover (::after) */
+.gg-product-cards .wc-block-product::before,
+.gg-product-cards .wc-block-product::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.gg-product-cards .wc-block-product::before {
+  background: linear-gradient(to top, rgb(0 0 0 / .75), rgb(0 0 0 / 0) 55%);
+}
+.gg-product-cards .wc-block-product::after {
+  background: rgb(0 0 0 / .45);
+  transition: opacity .3s ease;
+}
+
+.gg-product-cards .wp-block-post-title { font-weight: 600; }
+.gg-product-cards .wp-block-post-title a { color: #fff; text-decoration: none; }
+
+/* Detalhes: resumo, preço e botão */
+.gg-product-card__details {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .75rem 1rem;
+  max-height: 14rem;
+  padding-top: .5rem;
+  overflow: hidden;
+  transition: max-height .35s ease, opacity .3s ease, padding .3s ease;
+}
+.gg-product-card__details > * { margin: 0; }
+.gg-product-card__details .wp-block-woocommerce-product-summary { grid-column: 1 / -1; }
+.gg-product-card__details .wc-block-components-product-summary p {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gg-product-card__details .wc-block-components-product-price { color: #fff; font-weight: 600; }
+.gg-product-card__details .wc-block-components-product-price del { opacity: .6; font-weight: 400; }
+.gg-product-card__details .wc-block-components-product-price ins { text-decoration: none; }
+.gg-product-card__details .wp-block-button__link {
+  padding: .5rem 1.1rem;
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--foreground);
+  background: #fff;
+}
+
+/* Só com rato: detalhes escondidos até ao hover */
+@media (hover: hover) {
+  .gg-product-cards .wc-block-product:hover .wc-block-components-product-image img { transform: scale(1.04); }
+  .gg-product-cards .wc-block-product:not(:hover):not(:focus-within)::after { opacity: 0; }
+  .gg-product-cards .wc-block-product:not(:hover):not(:focus-within) .gg-product-card__details {
+    max-height: 0;
+    padding-top: 0;
+    opacity: 0;
+  }
+}

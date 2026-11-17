@@ -1,0 +1,69 @@
+/* ==========================================================
+   Base: global tweaks, header, theme switcher, dark palette
+   Loaded on every page and in the editor.
+   ========================================================== */
+
+/* Example: Smooth scroll */
+html {
+	scroll-behavior: smooth;
+}
+
+/* Example: Focus visible for accessibility */
+:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
+
+/* Theme switcher */
+.theme-switcher {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.theme-switcher button {
+	all: unset;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	border-radius: 6px;
+	color: var(--wp--preset--color--foreground);
+	opacity: 0.4;
+	transition: opacity 0.2s;
+}
+
+.theme-switcher button:hover {
+	opacity: 0.7;
+}
+
+.theme-switcher button.is-active {
+	opacity: 1;
+}
+
+[data-theme="dark"] .theme-switcher button {
+	stroke: var(--wp--preset--color--foreground);
+}
+
+.bsh-header {
+  background: transparent;
+  transition: background-color var(--bsh-transition-duration, 300ms) ease;
+}
+
+.bsh-header.bsh-has-bg {
+  background: var(--bsh-bg);
+}
+
+/* ==========================================================
+   Dark mode palette (toggled by dark-mode.js via <html data-theme="dark">)
+   :root[...] beats global-styles' :root regardless of load order.
+   Moved from snippet #268486.
+   ========================================================== */
+:root[data-theme="dark"] {
+  --wp--preset--color--background: #0f0f0f;
+  --wp--preset--color--foreground: white;
+  --wp--preset--color--secondary:  #1E4040;
+  --wp--preset--color--tertiary:   #1A3B2E;
+  --wp--preset--color--primary:    #68C487;
+}

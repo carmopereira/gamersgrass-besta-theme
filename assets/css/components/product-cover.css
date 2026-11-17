@@ -1,0 +1,22 @@
+/* ==========================================================
+   Product cover reveal (.gg-product-cover)
+   The overlay starts as the page background and fades out,
+   revealing the cover image. Loaded only when a core/cover block renders.
+   ========================================================== */
+
+.gg-product-cover > .wp-block-cover__background.has-background-dim {
+  background-color: var(--wp--preset--color--background, #f9fcfa);
+  animation: gg-cover-reveal .6s ease-out .1s both;
+}
+
+@keyframes gg-cover-reveal {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-product-cover > .wp-block-cover__background.has-background-dim {
+    animation: none;
+    opacity: 0 !important; /* core .has-background-dim-N is more specific */
+  }
+}

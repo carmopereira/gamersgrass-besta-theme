@@ -1,0 +1,81 @@
+/* ==========================================================
+   Sections (.gg-section) and helpers
+   eyebrow, info grid, link list, icon row. Loaded on every page.
+   ========================================================== */
+
+/* Secção genérica */
+.gg-section h2 { margin: 0 0 1rem; }
+
+/* Etiqueta por cima do título */
+.gg-eyebrow {
+  margin: 0 0 .5rem;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--primary);
+}
+
+/* Linha separadora + duas colunas pequenas */
+.gg-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--wp--preset--spacing--60);
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--foreground) 12%, transparent);
+}
+.gg-info-grid > * { margin-block: 0; }
+.gg-info-grid strong {
+  display: block;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+}
+.gg-info-grid p { margin: 0; line-height: 1.6; }
+.gg-info-grid p + p { margin-top: .25rem; }
+
+/* Lista de links sem bolinhas */
+.gg-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.gg-link-list a {
+  color: var(--wp--preset--color--primary);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .gg-info-grid { grid-template-columns: 1fr; }
+}
+
+.gg-icon-row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: 0;
+}
+.gg-icon-row > * {
+  margin: 0 !important;
+  max-width: none !important;
+}
+.gg-icon-row .wp-block-icon {
+  display: flex;
+  flex: none;
+}
+
+.wp-block-cover.gg-section a:not(.wp-block-button__link) {
+  transition: color .2s ease;
+}
+.wp-block-cover.gg-section a:not(.wp-block-button__link):hover,
+.wp-block-cover.gg-section a:not(.wp-block-button__link):focus-visible {
+  color: #fff;
+}
+
+/* Dark mode: sections whose block background is set to "White"
+   (core's .has-white-background-color uses !important). */
+:root[data-theme="dark"] .gg-section.has-white-background-color {
+  background-color: var(--wp--preset--color--background) !important;
+}

@@ -1,0 +1,133 @@
+/* ==========================================================
+   Contact Form 7
+   Loaded only when a contact-form-7/contact-form-selector block renders.
+   ========================================================== */
+
+/* Base (any form) */
+.wpcf7 form {
+  display: grid;
+  gap: var(--wp--preset--spacing--40);
+  max-width: 36rem;
+}
+.wpcf7 form p { margin: 0; }
+
+.wpcf7 label {
+  display: block;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 500;
+  color: var(--wp--preset--color--foreground);
+}
+.wpcf7 label br { display: none; }
+.wpcf7 .wpcf7-form-control-wrap {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.wpcf7 input:not([type=submit]):not([type=checkbox]):not([type=radio]),
+.wpcf7 textarea,
+.wpcf7 select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--wp--preset--color--foreground);
+  background-color: var(--wp--preset--color--white);
+  border: 1px solid color-mix(in srgb, var(--wp--preset--color--foreground) 20%, transparent);
+  border-radius: 8px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.wpcf7 textarea { min-height: 9rem; resize: vertical; }
+
+.wpcf7 input:not([type=submit]):focus,
+.wpcf7 textarea:focus,
+.wpcf7 select:focus {
+  outline: none;
+  border-color: var(--wp--preset--color--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--primary) 25%, transparent);
+}
+
+/* Combobox com seta própria */
+.wpcf7 select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23071E22' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+/* Botão */
+.wpcf7 input[type=submit] {
+  justify-self: start;
+  padding: 0.8rem 1.75rem;
+  font: inherit;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--wp--preset--color--background);
+  background: var(--wp--preset--color--primary);
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.wpcf7 input[type=submit]:hover { background: var(--wp--preset--color--secondary); }
+.wpcf7 input[type=submit]:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Validação e mensagens */
+.wpcf7 .wpcf7-not-valid { border-color: #cf2e2e !important; }
+.wpcf7 .wpcf7-not-valid-tip {
+  margin-top: 0.5rem;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 400;
+  color: #cf2e2e;
+}
+.wpcf7 form .wpcf7-response-output {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-width: 1px;
+  border-radius: 8px;
+  font-size: var(--wp--preset--font-size--small);
+}
+.wpcf7 form.sent .wpcf7-response-output {
+  border-color: var(--wp--preset--color--primary);
+  background: var(--wp--preset--color--tertiary);
+}
+.wpcf7 .wpcf7-spinner { margin: 0 0 0 0.75rem; }
+
+/* Inside a card (.gg-form-card) */
+/* Formulário CF7 em cartão */
+.gg-form-card .wpcf7 {
+  padding: var(--wp--preset--spacing--60);
+  background: var(--wp--preset--color--white);
+  border: 1px solid color-mix(in srgb, var(--wp--preset--color--foreground) 10%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgb(21 49 49 / .06);
+}
+.gg-form-card .wpcf7 form {
+  max-width: none;
+  grid-template-columns: 1fr 1fr;
+}
+.gg-form-card .wpcf7 form > * { grid-column: 1 / -1; }
+.gg-form-card .wpcf7 form > p:nth-of-type(1),
+.gg-form-card .wpcf7 form > p:nth-of-type(2) { grid-column: auto; }
+.gg-form-card .wpcf7 textarea { min-height: 8rem; height: 8rem; }
+
+@media (max-width: 600px) {
+  .gg-form-card .wpcf7 form { grid-template-columns: 1fr; }
+}
+
+/* Dark mode: forms. The "white" preset is not remapped in dark mode,
+   so surfaces that use it would show white text on a white field. */
+:root[data-theme="dark"] .gg-form-card .wpcf7,
+:root[data-theme="dark"] .wpcf7 input:not([type=submit]):not([type=checkbox]):not([type=radio]),
+:root[data-theme="dark"] .wpcf7 textarea,
+:root[data-theme="dark"] .wpcf7 select {
+  background-color: #1a1a1a;
+}
+:root[data-theme="dark"] .wpcf7 select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .wpcf7 input[type=submit]:hover {
+  color: #fff;
+}
