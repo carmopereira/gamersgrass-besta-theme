@@ -61,7 +61,7 @@ html {
    Moved from snippet #268486.
    ========================================================== */
 :root[data-theme="dark"] {
-  --wp--preset--color--background: #0f0f0f;
+  --wp--preset--color--background: #282424;
   --wp--preset--color--foreground: white;
   --wp--preset--color--secondary:  #1E4040;
   --wp--preset--color--tertiary:   #1A3B2E;
