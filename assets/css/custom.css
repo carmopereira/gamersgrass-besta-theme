@@ -383,6 +383,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .gg-product-cover > .wp-block-cover__background.has-background-dim {
     animation: none;
-    opacity: 0;
+    opacity: 0 !important; /* core .has-background-dim-N is more specific */
   }
 }
