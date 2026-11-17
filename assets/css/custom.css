@@ -175,3 +175,104 @@ html {
     opacity: 0;
   }
 }
+
+/* ==========================================================
+   Section helpers: eyebrow, info grid, link list, CF7 form card,
+   icon row (.gg-section and friends)
+   Moved from Simple Custom CSS & JS snippet #268838
+   ========================================================== */
+/* Secção genérica */
+.gg-section h2 { margin: 0 0 1rem; }
+
+/* Etiqueta por cima do título */
+.gg-eyebrow {
+  margin: 0 0 .5rem;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--primary);
+}
+
+/* Linha separadora + duas colunas pequenas */
+.gg-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--wp--preset--spacing--60);
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--foreground) 12%, transparent);
+}
+.gg-info-grid > * { margin-block: 0; }
+.gg-info-grid strong {
+  display: block;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+}
+.gg-info-grid p { margin: 0; line-height: 1.6; }
+.gg-info-grid p + p { margin-top: .25rem; }
+
+/* Lista de links sem bolinhas */
+.gg-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.gg-link-list a {
+  color: var(--wp--preset--color--primary);
+  font-weight: 500;
+}
+
+/* Formulário CF7 em cartão */
+.gg-form-card .wpcf7 {
+  padding: var(--wp--preset--spacing--60);
+  background: var(--wp--preset--color--white);
+  border: 1px solid color-mix(in srgb, var(--wp--preset--color--foreground) 10%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgb(21 49 49 / .06);
+}
+.gg-form-card .wpcf7 form {
+  max-width: none;
+  grid-template-columns: 1fr 1fr;
+}
+.gg-form-card .wpcf7 form > * { grid-column: 1 / -1; }
+.gg-form-card .wpcf7 form > p:nth-of-type(1),
+.gg-form-card .wpcf7 form > p:nth-of-type(2) { grid-column: auto; }
+.gg-form-card .wpcf7 textarea { min-height: 8rem; height: 8rem; }
+.gg-form-card .wpcf7 select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23071E22' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+@media (max-width: 600px) {
+  .gg-info-grid,
+  .gg-form-card .wpcf7 form { grid-template-columns: 1fr; }
+}
+
+.gg-icon-row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: 0;
+}
+.gg-icon-row > * {
+  margin: 0 !important;
+  max-width: none !important;
+}
+.gg-icon-row .wp-block-icon {
+  display: flex;
+  flex: none;
+}
+
+.wp-block-cover.gg-section a:not(.wp-block-button__link) {
+  transition: color .2s ease;
+}
+.wp-block-cover.gg-section a:not(.wp-block-button__link):hover,
+.wp-block-cover.gg-section a:not(.wp-block-button__link):focus-visible {
+  color: #fff;
+}
