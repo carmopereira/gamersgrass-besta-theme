@@ -18,3 +18,28 @@
   z-index: 2;
   margin: 0;
 }
+
+/* Mobile: the arrows sat mid-screen on top of the text. The plugin renders
+   them outside the slides, so instead of moving them in the DOM we anchor
+   the slide content to the bottom and park both arrows in the strip just
+   below it, above the pagination dots, aligned with the text. */
+@media (max-width: 767px) {
+  .cb-hero-slider .cb-slide > .wp-block-cover {
+    align-items: flex-end;
+    padding-bottom: 8rem !important; /* global styles zero cover padding on mobile */
+  }
+  /* .alignfull.cb-hero-slider outranks the plugin's
+     .wp-block-cb-carousel-v2.alignfull .cb-button-* positioning */
+  .wp-block-cb-carousel-v2.alignfull.cb-hero-slider .cb-button-prev,
+  .wp-block-cb-carousel-v2.alignfull.cb-hero-slider .cb-button-next {
+    top: auto;
+    bottom: 4rem;
+    right: auto;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  /* 44px tap targets; offset so the chevron lines up with the 24px text gutter */
+  .wp-block-cb-carousel-v2.alignfull.cb-hero-slider .cb-button-prev { left: 9px; }
+  .wp-block-cb-carousel-v2.alignfull.cb-hero-slider .cb-button-next { left: 61px; }
+}
