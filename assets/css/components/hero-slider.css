@@ -1,0 +1,20 @@
+/* ==========================================================
+   Hero slider (.cb-hero-slider, Carousel Slider Block plugin)
+   Full-height slides with the pagination dots over the image.
+   Loaded only when a cb/carousel-v2 block renders.
+   ========================================================== */
+.cb-hero-slider {
+  position: relative;
+}
+.cb-hero-slider .cb-slide > .wp-block-cover {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.cb-hero-slider .cb-pagination {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--wp--preset--spacing--50);
+  z-index: 2;
+  margin: 0;
+}

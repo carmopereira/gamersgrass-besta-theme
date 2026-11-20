@@ -93,6 +93,7 @@ function besta_enqueue_block_styles() {
 		'woocommerce/product-collection'      => 'assets/css/components/product-cards.css',
 		'core/cover'                          => 'assets/css/components/product-cover.css',
 		'contact-form-7/contact-form-selector' => 'assets/css/plugins/contact-form-7.css',
+		'cb/carousel-v2'                       => 'assets/css/components/hero-slider.css',
 	);
 
 	foreach ( $styles as $block => $file ) {
