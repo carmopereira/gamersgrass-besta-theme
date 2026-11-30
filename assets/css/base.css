@@ -52,6 +52,16 @@ html {
   background: var(--bsh-bg);
 }
 
+/* Below Max Mega Menu's responsive breakpoint (Mega Menu > Menu Themes >
+   Responsive Breakpoint, currently 1150px) the menu collapses to the
+   hamburger; from there the header is solid black instead of transparent. */
+@media (max-width: 1150px) {
+  .bsh-header,
+  .bsh-header.bsh-has-bg {
+    background: #000;
+  }
+}
+
 /* ==========================================================
    Dark mode palette (toggled by dark-mode.js via <html data-theme="dark">)
    :root[...] beats global-styles' :root regardless of load order.
