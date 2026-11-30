@@ -95,3 +95,16 @@ html {
 .wp-block-woocommerce-mini-cart-contents {
   background-color: var(--wp--preset--color--background) !important;
 }
+
+/* Pages without a hero: the sticky header is fixed and transparent at the
+   top (overlay over hero images), so content would start underneath it.
+   Add the class "gg-below-header" to the first block of such a template
+   (Advanced > Additional CSS class). --gg-header-h is kept in sync with
+   the real header height by assets/js/custom.js; these are fallbacks. */
+:root { --gg-header-h: 71px; }
+@media (max-width: 1150px) {
+  :root { --gg-header-h: 51px; }
+}
+:root .gg-below-header {
+  margin-block-start: calc(var(--gg-header-h) + var(--wp--preset--spacing--50));
+}

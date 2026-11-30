@@ -24,3 +24,16 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
 });
+
+// Expose the real header height as --gg-header-h so .gg-below-header can
+// push page content below the fixed (overlay) sticky header.
+document.addEventListener('DOMContentLoaded', function () {
+  const header = document.querySelector('.bsh-header, header.wp-block-template-part');
+  if (!header || !('ResizeObserver' in window)) return;
+
+  const setHeight = () =>
+    document.documentElement.style.setProperty('--gg-header-h', header.offsetHeight + 'px');
+
+  new ResizeObserver(setHeight).observe(header);
+  setHeight();
+});
